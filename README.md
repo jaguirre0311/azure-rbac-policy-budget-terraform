@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # Azure RBAC, Policy & Budget Governance Baseline (Terraform)
 
 A least-privilege Azure governance, security, and FinOps baseline provisioned with Terraform. Built as the multi-cloud Azure counterpart to [`aws-iam-cloudtrail-budgets`](https://github.com/jaguirre0311/aws-iam-cloudtrail-budgets).
@@ -26,6 +25,6 @@ This deployment provisions 10 coordinated Azure resources inside a dedicated res
 ├── variables.tf
 ├── README.md
 └── screenshots/
-    ├── policy-deny-test.png
-    ├── rbac-assignment.png
+    ├── policy-deny-test.jpg
+    ├── rbac-assignment.jpg
     └── budget-control.png

@@ -28,3 +28,48 @@ This deployment provisions 10 coordinated Azure resources inside a dedicated res
     ├── policy-deny-test.jpg
     ├── rbac-assignment.jpg
     └── budget-control.png
+## Usage
+
+### Prerequisites
+- [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) authenticated via `az login`
+- [Terraform](https://developer.hashicorp.com/terraform/install) `>= 1.5`
+
+### Deploy
+```bash
+export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+
+terraform init
+terraform validate
+terraform plan -var="alert_email=<YOUR_EMAIL>"
+terraform apply -var="alert_email=<YOUR_EMAIL>"
+```
+
+*(Alert email is intentionally left without a default in `variables.tf` and supplied at runtime so personal contact details are never committed to version control.)*
+
+### Verify Preventive Policy Guardrail
+Attempt to deploy an untagged Network Security Group into the governed resource group:
+
+```bash
+az network nsg create \
+  --resource-group rg-azure-governance-lab \
+  --name nsg-untagged-test \
+  --location eastus
+```
+
+Azure rejects the request with `RequestDisallowedByPolicy` referencing `Require CostCenter Tag on Lab Resources`.
+
+### Tear Down
+```bash
+terraform destroy -var="alert_email=<YOUR_EMAIL>"
+```
+
+## Proof of Deployment
+
+### 1. Terraform Apply & Live Azure Policy Deny Test (`RequestDisallowedByPolicy`)
+![Terraform Apply and Azure Policy Deny Test](screenshots/policy-deny-test.jpg)
+
+### 2. Least-Privilege RBAC Assignment (Resource-Scoped Managed Identity)
+![Storage Blob Data Reader RBAC Assignment](screenshots/rbac-assignment.jpg)
+
+### 3. FinOps Cost Control ($10/mo Resource Group Budget)
+![Azure Resource Group Monthly Budget](screenshots/budget-control.png)

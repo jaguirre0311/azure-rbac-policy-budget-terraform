@@ -4,7 +4,7 @@ A least-privilege Azure governance, security, and FinOps baseline provisioned wi
 
 ## Architecture Overview
 
-This deployment provisions 10 coordinated Azure resources inside a dedicated resource group (`rg-azure-governance-lab`), implementing five core cloud governance controls:
+This deployment provisions 9 coordinated Azure resources (plus a random name suffix, which Terraform counts as a tenth) inside a dedicated resource group (`rg-azure-governance-lab`), implementing five core cloud governance controls:
 
 | Governance Pillar | AWS Equivalent | Azure Terraform Resource | Security / FinOps Control |
 | :--- | :--- | :--- | :--- |
@@ -28,6 +28,8 @@ This deployment provisions 10 coordinated Azure resources inside a dedicated res
     ├── policy-deny-test.jpg
     ├── rbac-assignment.jpg
     └── budget-control.png
+```
+
 ## Usage
 
 ### Prerequisites

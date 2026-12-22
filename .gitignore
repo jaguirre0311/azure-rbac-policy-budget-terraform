@@ -1,0 +1,13 @@
+# Terraform working files
+.terraform/
+crash.log
+crash.*.log
+*.tfplan
+
+# State can hold resource IDs and storage keys, so never commit it
+*.tfstate
+*.tfstate.*
+
+# Variable files can hold personal details such as the alert email
+*.tfvars
+*.tfvars.json
